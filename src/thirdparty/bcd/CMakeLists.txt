@@ -76,7 +76,9 @@ link_against_openexr (bcd)
 # Include paths.
 #--------------------------------------------------------------------------------------------------
 
-target_include_directories (bcd PRIVATE ext/eigen)
+find_package(Eigen3 REQUIRED)
+
+target_link_libraries(bcd Eigen3::Eigen)
 
 
 #--------------------------------------------------------------------------------------------------
