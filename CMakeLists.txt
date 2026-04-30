@@ -338,8 +338,7 @@ endif ()
 
 if (USE_FIND_PACKAGE_FOR_XERCES)
     add_definitions (-DAPPLESEED_WITH_EXTERNAL_XERCES)
-    find_package (Xerces REQUIRED NAMES XercesC CONFIG)
-    find_package_handle_standard_args(Xerces CONFIG_MODE)
+    find_package (XercesC REQUIRED)
 endif ()
 
 if (USE_FIND_PACKAGE_FOR_ZLIB)
@@ -436,8 +435,6 @@ else ()
 endif ()
 
 if (USE_FIND_PACKAGE_FOR_XERCES)
-    get_target_property (XERCES_LIBRARIES XercesC::XercesC INTERFACE_LINK_LIBRARIES) 
-
     include_directories (${XercesC_INCLUDE_DIRS})
 else ()
     include_directories (${APPLESEED_DEPS_STAGE_DIR}/xerces-c-debug/include)

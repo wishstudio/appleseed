@@ -149,7 +149,7 @@ macro (link_against_osl target)
 endmacro ()
 
 macro (link_against_xercesc target)
-    target_link_libraries (${target} ${XERCES_LIBRARIES})
+    target_link_libraries (${target} XercesC::XercesC)
 endmacro ()
 
 macro (link_against_zlib target)
