@@ -42,10 +42,6 @@ cmake_policy (SET CMP0074 NEW)      # the find_package(<PackageName>) command no
 
 cmake_policy (SET CMP0120 OLD)      # inclusion of the deprecated WriteCompilerDetectionHeader module
 
-if (POLICY CMP0026)
-    cmake_policy (SET CMP0026 OLD)  # disallow use of the LOCATION target property (CMake 3.0)
-endif ()
-
 if (POLICY CMP0042)
     cmake_policy (SET CMP0042 OLD)  # MACOSX_RPATH is enabled by default (CMake 3.0)
 endif ()
