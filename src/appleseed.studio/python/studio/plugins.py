@@ -27,7 +27,7 @@
 #
 
 import os
-import imp
+import importlib.util
 import traceback
 
 
@@ -57,8 +57,11 @@ def load_plugin(plugin_path):
     name, ext = os.path.splitext(name)
 
     try:
-        file, filename, data = imp.find_module(name, [path])
-        plugin_module = imp.load_module(name, file, filename, data)
+        spec = importlib.util.find_spec(name, path)
+        if spec is None:
+            raise ImportError(f"No module named '{name}'")
+        plugin_module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(plugin_module)
     except ImportError as e:
         print("Plugin '{0}' could not be imported: {1}".format(name, e))
         return

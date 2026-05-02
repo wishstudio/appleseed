@@ -31,27 +31,21 @@
 #include "gillocks.h"
 
 ScopedGILLock::ScopedGILLock()
-  : m_threads_initialized(PyEval_ThreadsInitialized() ? true : false)
 {
-    if (m_threads_initialized)
-        m_state = PyGILState_Ensure();
+    m_state = PyGILState_Ensure();
 }
 
 ScopedGILLock::~ScopedGILLock()
 {
-    if (m_threads_initialized)
-        PyGILState_Release(m_state);
+    PyGILState_Release(m_state);
 }
 
 ScopedGILUnlock::ScopedGILUnlock()
-  : m_threads_initialized(PyEval_ThreadsInitialized() ? true : false)
 {
-    if (m_threads_initialized)
-        m_state = PyEval_SaveThread();
+    m_state = PyEval_SaveThread();
 }
 
 ScopedGILUnlock::~ScopedGILUnlock()
 {
-    if (m_threads_initialized)
-        PyEval_RestoreThread(m_state);
+    PyEval_RestoreThread(m_state);
 }

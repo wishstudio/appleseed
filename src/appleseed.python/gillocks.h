@@ -43,7 +43,6 @@ class ScopedGILLock
     ~ScopedGILLock();
 
   private:
-    bool                m_threads_initialized;
     PyGILState_STATE    m_state;
 };
 
@@ -57,6 +56,5 @@ class ScopedGILUnlock
     ~ScopedGILUnlock();
 
   private:
-    bool                m_threads_initialized;
     PyThreadState*      m_state;
 };
