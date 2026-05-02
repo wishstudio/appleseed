@@ -46,10 +46,6 @@ if (POLICY CMP0042)
     cmake_policy (SET CMP0042 OLD)  # MACOSX_RPATH is enabled by default (CMake 3.0)
 endif ()
 
-if (POLICY CMP0043)
-    cmake_policy (SET CMP0043 OLD)  # consume the content of the suffixed COMPILE_DEFINITIONS_<CONFIG>
-endif ()
-
 set_property (GLOBAL PROPERTY USE_FOLDERS ON)
 
 include (cmake/utilities.txt)
@@ -557,16 +553,16 @@ set (preprocessor_definitions_ship
 # A convenience macro to apply the preprocessor definitions to all configurations of a given target.
 macro (apply_preprocessor_definitions target)
     set_property (TARGET ${target} APPEND PROPERTY
-        COMPILE_DEFINITIONS_DEBUG ${preprocessor_definitions_debug}
+        COMPILE_DEFINITIONS $<$<CONFIG:Debug>:${preprocessor_definitions_debug}>
     )
     set_property (TARGET ${target} APPEND PROPERTY
-        COMPILE_DEFINITIONS_RELEASE ${preprocessor_definitions_release}
+        COMPILE_DEFINITIONS $<$<CONFIG:Release>:${preprocessor_definitions_release}>
     )
     set_property (TARGET ${target} APPEND PROPERTY
-        COMPILE_DEFINITIONS_SHIP ${preprocessor_definitions_ship}
+        COMPILE_DEFINITIONS $<$<CONFIG:Ship>:${preprocessor_definitions_ship}>
     )
     set_property (TARGET ${target} APPEND PROPERTY
-        COMPILE_DEFINITIONS_PROFILE ${preprocessor_definitions_profile}
+        COMPILE_DEFINITIONS $<$<CONFIG:Profile>:${preprocessor_definitions_profile}>
     )
 endmacro ()
 
@@ -574,16 +570,16 @@ endmacro ()
 macro (append_custom_preprocessor_definitions target first_definition)
     set (definitions ${first_definition} ${ARGN})
     set_property (TARGET ${target} APPEND PROPERTY
-        COMPILE_DEFINITIONS_DEBUG ${definitions}
+        COMPILE_DEFINITIONS $<$<CONFIG:Debug>:${definitions}>
     )
     set_property (TARGET ${target} APPEND PROPERTY
-        COMPILE_DEFINITIONS_RELEASE ${definitions}
+        COMPILE_DEFINITIONS $<$<CONFIG:Release>:${definitions}>
     )
     set_property (TARGET ${target} APPEND PROPERTY
-        COMPILE_DEFINITIONS_SHIP ${definitions}
+        COMPILE_DEFINITIONS $<$<CONFIG:Ship>:${definitions}>
     )
     set_property (TARGET ${target} APPEND PROPERTY
-        COMPILE_DEFINITIONS_PROFILE ${definitions}
+        COMPILE_DEFINITIONS $<$<CONFIG:Profile>:${definitions}>
     )
 endmacro ()
 
